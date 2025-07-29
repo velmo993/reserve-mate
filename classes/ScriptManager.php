@@ -147,6 +147,7 @@ class ScriptManager {
             'min_date' => $booking_options['booking_min_date'] ?? '',
             'max_date' => get_effective_max_date(),
             'max_services' => $service_options['max_selectable_services'] ?? '10',
+            'booking_type' => $booking_options['booking_type_mode'] ?? 'hourly'
         ];
     
         $frontend_data = [

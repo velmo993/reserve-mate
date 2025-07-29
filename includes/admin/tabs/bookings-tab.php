@@ -1,6 +1,22 @@
 <?php 
 defined('ABSPATH') or die('No direct access!');
 
+function display_booking_type_mode() {
+    $options = get_option('rm_booking_options');
+    $mode = isset($options['booking_type_mode']) ? $options['booking_type_mode'] : 'hourly';
+
+    echo '<select name="rm_booking_options[booking_type_mode]" id="booking_type_mode">';
+    echo '<option value="hourly" ' . selected($mode, 'hourly', false) . '>' . __('Hourly (time slots only)', 'reserve-mate') . '</option>';
+    echo '<option value="hourly_daily" ' . selected($mode, 'hourly_daily', false) . '>' . __('Hourly + Full Day', 'reserve-mate') . '</option>';
+    echo '<option value="hourly_daily_multi" ' . selected($mode, 'hourly_daily_multi', false) . '>' . __('Hourly + Full Day + Multi-Day', 'reserve-mate') . '</option>';
+    echo '</select>';
+    ?>
+    <p class="description">
+        <?php _e('Choose the types of bookings allowed. Useful for venues or rentals where clients may book by hour, day, or full weekend.', 'reserve-mate'); ?>
+    </p>
+    <?php
+}
+
 function display_enable_booking_approval() {
     $options = get_option('rm_booking_options');
     $enabled = isset($options['enable_booking_approval']) ? $options['enable_booking_approval'] : 'no';

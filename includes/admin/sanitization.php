@@ -192,6 +192,11 @@ function sanitize_booking_options($input) {
         $sanitized['delete_after_days'] = absint($input['delete_after_days']);
     }
     
+    if (isset($input['booking_type_mode'])) {
+        $allowed_modes = ['hourly', 'hourly_daily', 'hourly_daily_multi'];
+        $sanitized['booking_type_mode'] = in_array($input['booking_type_mode'], $allowed_modes) ? $input['booking_type_mode'] : 'hourly';
+    }
+    
     if (isset($input['enable_booking_approval'])) {
         $sanitized['enable_booking_approval'] = in_array($input['enable_booking_approval'], ['yes', 'no']) ? $input['enable_booking_approval'] : 'no';
     }

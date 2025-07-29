@@ -90,11 +90,6 @@ class SettingViews {
                             </tr>
                             
                             <tr>
-                                <th><?php _e('Booking Interval (Minutes)', 'reserve-mate'); ?></th>
-                                <td><?php display_booking_interval(); ?></td>
-                            </tr>
-                            
-                            <tr>
                                 <th><?php _e('First Available Day', 'reserve-mate'); ?></th>
                                 <td><?php display_booking_min_date(); ?></td>
                             </tr>
@@ -102,6 +97,16 @@ class SettingViews {
                             <tr>
                                 <th><?php _e('Last Available Day', 'reserve-mate'); ?></th>
                                 <td><?php display_booking_max_date(); ?></td>
+                            </tr>
+                            
+                            <tr>
+                                <th><?php _e('Allowed Booking Types', 'reserve-mate'); ?></th>
+                                <td><?php display_booking_type_mode(); ?></td>
+                            </tr>
+                            
+                            <tr>
+                                <th><?php _e('Booking Interval (Minutes)', 'reserve-mate'); ?></th>
+                                <td><?php display_booking_interval(); ?></td>
                             </tr>
                             
                             <tr>
